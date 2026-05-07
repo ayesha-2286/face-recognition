@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Train CNN Model - Face Recognition</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            🧠 CNN Face Recognition System
+        </div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/train" class="active">Train Model</a>
+            <a href="/attendance">Attendance</a>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <!-- Registration Section -->
+        <div class="card">
+            <h2>📝 Register New Face</h2>
+            <p>Capture 30 images of your face for training the CNN model.</p>
+            
+            <input type="text" id="name" class="input-field" placeholder="Enter your full name">
+            
+            <button class="btn btn-primary" onclick="startCamera()">
+                📷 Start Camera
+            </button>
+            
+            <div class="video-container">
+                <video id="video" autoplay style="display: none;"></video>
+                <canvas id="canvas" style="display: none;"></canvas>
+            </div>
+            
+            <button class="btn btn-success" id="captureBtn" onclick="captureImage()" disabled>
+                📸 Capture Images (30)
+            </button>
+            
+            <div class="progress">
+                <div id="progress-bar" class="progress-bar" style="width: 0%">0%</div>
+            </div>
+            <div id="progress-text" style="text-align: center; margin: 10px 0;">0% Complete</div>
+            
+            <button class="btn btn-primary" id="saveBtn" onclick="saveImages()" disabled>
+                💾 Save & Register
+            </button>
+            
+            <div id="statusMessage" style="display: none;"></div>
+        </div>
+        
+        <!-- Training Section -->
+        <div class="card">
+            <h2>🤖 Train CNN Model</h2>
+            <p>Train the Convolutional Neural Network with registered faces.</p>
+            <p><strong>Training time:</strong> 3-5 minutes depending on dataset size</p>
+            
+            <button class="btn btn-primary" id="trainBtn" onclick="trainModel()">
+                🚀 Start Training
+            </button>
+            
+            <div id="result"></div>
+        </div>
+        
+        <!-- Registered Faces Section -->
+        <div class="card">
+            <h2>👥 Registered Faces</h2>
+            <div id="facesList"></div>
+        </div>
+        
+        <!-- Tips Section -->
+        <div class="tips">
+            <h3>💡 Tips for Better Accuracy</h3>
+            <ul>
+                <li>Capture <strong>30+ images</strong> per person for good results</li>
+                <li>Use <strong>different angles</strong> (straight, left, right)</li>
+                <li>Take images in <strong>good lighting</strong> conditions</li>
+                <li>Include <strong>different expressions</strong> (neutral, smile)</li>
+                <li>Keep face <strong>centered</strong> in the frame</li>
+                <li>Remove <strong>glasses or accessories</strong> if possible</li>
+            </ul>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    
+    <script>
+        // Load registered faces when page loads
+        loadRegisteredFaces();
+    </script>
+</body>
+</html>
